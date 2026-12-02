@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<!--
+  THE BIRTH OF CLAUDE — v4 (Claude colour theme, one single file)
+  HTML + CSS + JavaScript are all inside this file. Upload just this file to GitHub.
+
+  PAGE MAP
+    nav → hero → numbers
+    #meet     Meet Claude (character + constitution)
+    #story    Company timeline + Constitutional AI
+    #models   The model family + generations timeline
+    #made     How a model is made
+    #leader   Dario Amodei (photo frame + career path)
+    #abilities What Claude can do
+    #agents   Claude Code vs Cowork
+    footer
+
+  👉 THINGS TO PERSONALISE (search this file for "EDIT ME"):
+     1. Your name / GitHub link in the footer (set to Girl in the Loop · github.com/girlinloop03)
+     2. Dario's photo (see the Leader section)
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual guide to Anthropic and Claude: the story, the models, how they are made, and what Claude can do.">
+<title>The Birth of Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, curious, clear — a friendly guided tour
+   IDEA: an illustrated museum guidebook about Claude, in Claude's own warm palette
+   PICTURE: Claude's agent loop in the hero; model-size circles; step drawings for training
+   COLOUR and TYPE: ivory paper, slate ink, coral accent, olive + sky for model sizes; Newsreader + Inter
+   LAYOUT: full-width bands alternating ivory / oat / slate, content up to 1240px */
+
+/* ============ 1. THEME — Claude-inspired colours ============ */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#1F1E1D);    /* white page */
+  --ink:light-dark(#141413,#F0EEE6);   /* slate text */
+  --soft:light-dark(#5E5D59,#B0AEA5);  /* quieter text */
+  --card:light-dark(#F6F3EE,#2A2927);  /* soft cream cards */
+  --oat:light-dark(#FBF7F1,#2A2927);   /* very light cream bands */
+  --line:light-dark(#DDD6C8,#3D3B37);  /* borders */
+  --coral:#D97757;                      /* Claude's signature coral */
+  --coral-dk:#B85C3E;
+  --olive:#788C5D;                      /* Haiku */
+  --sky:#6A9BCC;                        /* Sonnet */
+  --slate:#141413;                      /* dark bands */
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ============ 2. BASE ============ */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,8vw,112px) max(5vw,16px)}
+.oat{background:var(--oat)}
+.dark{background:var(--bg);color:var(--ink)}
+.head{margin-bottom:44px;max-width:760px}
+.lead{font-size:19px;color:var(--soft);margin-top:16px;max-width:62ch}
+.dark .lead{color:var(--soft)}
+.kicker{font-size:15px;font-weight:600;color:var(--coral-dk);margin-bottom:10px}
+.dark .kicker{color:var(--coral-dk)}
+
+/* Read-more drawers (<details>) */
+details{margin-top:18px;border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:14px 0 4px;font-weight:600;color:var(--coral-dk);display:flex;align-items:center;gap:8px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;transition:transform .2s}
+details[open] summary::before{content:"−"}
+details p{color:var(--soft);padding:6px 0 4px;font-size:16px}
+summary:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:6px}
+
+/* ============ 3. NAV ============ */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:600;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:500}
+.links a:hover,.links a:focus-visible{background:var(--card);outline:none}
+
+/* ============ 4. HERO ============ */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(50px,7.5vw,92px)}
+.hero h1 i{color:var(--coral)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.light{border-color:#F0EEE6;color:#F0EEE6}
+.panel{background:var(--oat);border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:0 30px 60px rgba(217,119,87,.12)}
+.loop-fig{position:relative;aspect-ratio:520/470}
+.loop-fig svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ============ 5. NUMBERS ============ */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.num{padding:26px 22px 6px;border-right:1px solid var(--line)}
+.num:first-child{padding-left:0}.num:last-child{border-right:0}
+.num b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.5vw,70px);line-height:1;color:var(--coral-dk)}
+.num span{color:var(--soft);font-size:15px}
+
+/* ============ 6. MEET CLAUDE ============ */
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.chat{background:var(--card);border-radius:24px;padding:24px;display:grid;gap:14px}
+.msg{max-width:88%;padding:14px 18px;border-radius:20px;font-size:16px}
+.msg.you{justify-self:end;background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}
+.msg.claude{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.who i{width:16px;height:16px;border-radius:50%;background:var(--coral)}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.traits span{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+.values{display:grid;gap:10px;margin-top:8px}
+.value{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px}
+.value b{display:block;font-size:18px}
+.value span{color:var(--soft);font-size:15px}
+.value .rank{color:#fff}
+.rank{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:#fff;background:var(--coral)}
+.value:nth-child(2) .rank{background:var(--coral-dk)}
+.value:nth-child(3) .rank{background:var(--olive)}
+.value:nth-child(4) .rank{background:var(--sky)}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* ============ 7. TIMELINES (sideways scrollers) ============ */
+.row-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font-size:20px;cursor:pointer}
+.arrows button:hover,.arrows button:focus-visible{background:var(--coral);border-color:var(--coral);color:#fff;outline:none}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;scrollbar-width:thin}
+.scroller>*{scroll-snap-align:start}
+.yr{flex:0 0 min(310px,80%);background:var(--bg);border-radius:22px;padding:26px;min-height:240px;display:flex;flex-direction:column;position:relative}
+.yr .y{font-family:var(--serif);font-size:62px;line-height:1;color:var(--coral-dk)}
+.yr h3{margin:auto 0 8px;font-size:22px}
+.yr p{color:var(--soft);font-size:15.5px}
+.yr.hi{background:var(--coral);color:#fff}.yr.hi .y{color:#fff}.yr.hi p{color:#FBE7DE}
+.yr svg{position:absolute;top:24px;right:24px;width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+
+/* Constitutional AI flow */
+.cai{margin-top:72px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:48px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--bg);border-radius:18px;padding:20px 18px}
+.step:first-child{background:var(--coral);color:#fff}
+.step svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.step b{display:block;font-size:18px}
+.step span{font-size:14.5px;color:var(--soft)}
+.step:first-child span{color:#FBE7DE}
+
+/* ============ 8. MODEL FAMILY ============ */
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.model{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.model .orb{height:120px;display:grid;place-items:center}
+.model .orb i{display:block;border-radius:50%;box-shadow:0 12px 30px color-mix(in srgb,currentColor 45%,transparent)}
+.model h3{font-size:30px}
+.model .ver{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.model p{color:var(--soft);font-size:15.5px}
+.meter{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.dots{display:flex;gap:5px}
+.dots i{width:16px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--c)}
+.best{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+.top{background:linear-gradient(160deg,#FBE7DE,var(--bg) 65%);border-color:#F0C9B8}
+.jobs{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.job{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:16px;font-size:15.5px}
+.job b{flex:none;padding:4px 10px;border-radius:999px;font-size:13px;color:#fff}
+
+.gens{margin-top:72px}
+.gen-rail{position:relative}
+.gen{flex:0 0 200px;position:relative;padding-top:38px}
+.gen::before{content:"";position:absolute;top:12px;left:0;right:-16px;height:2px;background:var(--line)}
+.gen::after{content:"";position:absolute;top:5px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--coral)}
+.gen.now::after{background:var(--coral)}
+.gen small{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.gen b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;margin:2px 0 4px}
+.gen p{font-size:14.5px;color:var(--soft)}
+
+/* ============ 9. HOW A MODEL IS MADE ============ */
+.made{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:m}
+.mk{background:var(--card);border-radius:24px;padding:24px;position:relative}
+.mk svg{width:100%;height:120px;display:block;margin-bottom:18px}
+.mk .n{position:absolute;top:18px;left:20px;font-family:var(--serif);font-size:20px;color:var(--coral-dk)}
+.mk h3{font-size:24px;margin-bottom:6px}
+.mk p{color:var(--soft);font-size:15.5px}
+
+/* ============ 10. LEADER ============ */
+.leader .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+/* Photo frame: replace the .portrait div with <img class="portrait" src="dario.jpg" alt="Dario Amodei"> */
+.portrait{width:100%;aspect-ratio:4/5;border-radius:28px;object-fit:cover;display:block;background:var(--coral);position:relative;overflow:hidden}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.credit{font-size:13px;color:var(--soft);margin-top:10px}
+.name{font-size:clamp(48px,7vw,84px)}
+.role{font-size:19px;font-weight:600;margin-top:10px;color:var(--coral-dk)}
+.vision{margin-top:30px;font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.25}
+.path{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.path li{background:var(--card);border-radius:18px;padding:18px;border-top:4px solid var(--line)}
+.path li:last-child{border-top-color:var(--coral)}
+.path small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+.path b{display:block;font-size:16.5px;margin-top:4px;line-height:1.3}
+.essays{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.essays span{padding:10px 16px;border-radius:14px;border:1px solid var(--line);font-size:15px}
+.essays em{color:var(--soft);font-style:normal}
+
+/* ============ 11. ABILITIES ============ */
+.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{background:var(--bg);border-radius:22px;padding:26px;transition:transform .25s}
+.tile:hover{transform:translateY(-4px)}
+.tile svg{width:100%;height:104px;margin-bottom:16px;display:block}
+.tile p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.tile.big{grid-column:span 2;background:var(--coral);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.tile.big p{color:#FDEDE6}.tile.big svg{height:190px;margin:0}
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:center}
+.tile.wide svg{margin:0}
+
+/* ============ 12. AGENTS ============ */
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.agent{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:22px}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--coral);color:#fff}
+.tag.alt{background:var(--olive)}
+.agent h3{font-size:38px;margin-top:12px}
+.agent .sub{color:var(--soft);margin-top:6px}
+.win{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.2);font-size:14px}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#2A2927;color:#B0AEA5;font-size:12.5px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#55534E}
+.bar i:first-child{background:var(--coral)}
+.bar span{margin-left:8px}
+.term{background:#141413;color:#F0EEE6;font-family:var(--mono);padding:18px;line-height:1.9}
+.term .p{color:var(--coral)}.term .ok{color:#A7C285}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--coral);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.desk{display:grid;grid-template-columns:120px minmax(0,1fr);background:#FAF9F5;color:#141413}
+.side{background:#F0EEE6;padding:14px 10px;font-size:12.5px;display:grid;gap:6px;align-content:start}
+.side div{padding:5px 8px;border-radius:6px}.side .on{background:var(--coral);color:#fff}
+.tasks{padding:12px 16px}
+.task{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E8E1D3}
+.task:last-child{border:0}
+.chk{width:20px;height:20px;border-radius:6px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.chk.wait{background:none;border:2px solid #DDD6C8}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.facts li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:16px}
+.facts li::before{content:"";width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--coral)}
+.dyk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.dyk b{display:block;font-size:13px;margin-bottom:2px;color:var(--coral-dk)}
+
+/* ============ 13. FOOTER ============ */
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+footer h2 i{color:var(--coral)}
+footer p{color:var(--soft);font-size:14px;margin-top:14px;max-width:56ch}
+
+/* ============ 14. RESPONSIVE ============ */
+@media (max-width:1000px){
+  .models{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .made{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jobs{grid-template-columns:minmax(0,1fr)}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero .wrap,.meet,.cai,.leader .wrap{grid-template-columns:minmax(0,1fr)}
+  .panel{max-width:560px;width:100%;margin:0 auto}
+  .portrait{max-width:420px}
+  .ab{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .agents{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num{padding-left:0!important;border-right:0;border-bottom:1px solid var(--line)}
+  .flow,.models,.made{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab{grid-template-columns:minmax(0,1fr)}
+  .tile.big,.tile.wide{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .desk{grid-template-columns:minmax(0,1fr)}.side{display:none}
+  .links a{padding:10px 8px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <!-- Original site logo (not Anthropic's): a coral core inside an orbit ring -->
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="#D97757" stroke-width="2" stroke-dasharray="5 3.5"/>
+        <circle cx="16" cy="16" r="7.5" fill="#D97757"/>
+        <circle cx="28.5" cy="10" r="3" fill="currentColor"/>
+      </svg>
+      Birth of Claude
+    </a>
+    <div class="links">
+      <a href="#meet">Meet Claude</a><a href="#story">Story</a><a href="#models">Models</a><a href="#made">How it's made</a><a href="#leader">Leader</a><a href="#agents">Agents</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">An illustrated guide by Girl in the Loop 🔁</p>
+      <h1>The birth of <i>Claude</i></h1>
+      <p class="lead">Who Claude is, where it came from, how its models are made — and how it now gets real work done.</p>
+      <div class="btns">
+        <a class="btn solid" href="#meet">Meet Claude</a>
+        <a class="btn" href="#models">Explore the models</a>
+      </div>
+    </div>
+
+    <!-- Picture: Claude's agent loop. A coral dot travels around the circle. -->
+    <div class="panel">
+      <div class="loop-fig" role="img" aria-label="Diagram: Claude works in a loop of plan, act and check.">
+        <svg viewBox="0 0 520 470">
+          <defs><radialGradient id="g"><stop offset="0" stop-color="#D97757" stop-opacity=".45"/><stop offset="1" stop-color="#D97757" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="260" cy="235" r="205" fill="url(#g)"/>
+          <path id="orbit" d="M260 65a170 170 0 1 1-.1 0" fill="none" stroke="#C9BFB0" stroke-width="2" stroke-dasharray="6 8"/>
+          <circle cx="260" cy="235" r="116" fill="none" stroke="#E8DFD2" stroke-width="1.5"/>
+          <ellipse cx="260" cy="314" rx="70" ry="11" fill="#B85C3E" opacity=".18"/>
+          <circle cx="260" cy="235" r="72" fill="#D97757"/>
+          <path d="M200 200a72 72 0 0 1 95-28" fill="none" stroke="#F2B59C" stroke-width="6" stroke-linecap="round"/>
+          <text x="260" y="232" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="30" fill="#FAF9F5">Claude</text>
+          <text x="260" y="257" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#FBE7DE">the model</text>
+          <g font-family="Inter,sans-serif" text-anchor="middle">
+            <rect x="196" y="40" width="128" height="58" rx="14" fill="#D97757" opacity=".18" transform="translate(4 5)"/>
+            <rect x="196" y="40" width="128" height="58" rx="14" fill="#FFFFFF" stroke="#E8DFD2"/>
+            <text x="260" y="66" font-weight="700" font-size="18" fill="#141413">1 · Plan</text>
+            <text x="260" y="86" font-size="12.5" fill="#5E5D59">break the task down</text>
+            <rect x="343" y="290" width="128" height="58" rx="14" fill="#D97757" opacity=".18" transform="translate(4 5)"/>
+            <rect x="343" y="290" width="128" height="58" rx="14" fill="#FFFFFF" stroke="#E8DFD2"/>
+            <text x="407" y="316" font-weight="700" font-size="18" fill="#141413">2 · Act</text>
+            <text x="407" y="336" font-size="12.5" fill="#5E5D59">edit, run, browse</text>
+            <rect x="49" y="290" width="128" height="58" rx="14" fill="#D97757" opacity=".18" transform="translate(4 5)"/>
+            <rect x="49" y="290" width="128" height="58" rx="14" fill="#FFFFFF" stroke="#E8DFD2"/>
+            <text x="113" y="316" font-weight="700" font-size="18" fill="#141413">3 · Check</text>
+            <text x="113" y="336" font-size="12.5" fill="#5E5D59">test and fix</text>
+          </g>
+          <circle r="9" fill="#D97757" stroke="#FAF9F5" stroke-width="3">
+            <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NUMBERS ================= -->
+<section class="band" style="padding-top:0" aria-label="Key numbers">
+  <div class="wrap nums">
+    <div class="num"><b>2021</b><span>Anthropic is founded</span></div>
+    <div class="num"><b>2023</b><span>Claude opens to the public</span></div>
+    <div class="num"><b>1M</b><span>tokens the newest models can read at once</span></div>
+    <div class="num"><b>3</b><span>model sizes: Haiku, Sonnet and Opus</span></div>
+  </div>
+</section>
+
+<!-- ================= MEET CLAUDE ================= -->
+<section class="band oat" id="meet">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Chapter one</p>
+      <h2>Meet Claude</h2>
+      <p class="lead">Claude is an AI assistant made by Anthropic. It's designed to be genuinely helpful — and to be honest, thoughtful and careful while it helps.</p>
+    </div>
+
+    <div class="meet">
+      <!-- Left: a mock conversation showing Claude's character -->
+      <div>
+        <div class="chat" aria-label="Example conversation">
+          <div class="msg you">Is it true that we only use 10% of our brains?</div>
+          <div class="msg claude"><div class="who"><i></i>Claude</div>That's a popular myth. Brain scans show we use virtually all of our brain — different parts are active for different tasks. Want me to explain where the myth came from?</div>
+          <div class="msg you">Yes please — and keep it short!</div>
+          <div class="msg claude"><div class="who"><i></i>Claude</div>Sure. It's often linked to misquoted early-1900s psychology, then repeated in ads and films. Short version: catchy, but wrong.</div>
+        </div>
+        <p class="note">Example conversation, written for this page.</p>
+        <div class="traits"><span>Curious</span><span>Honest</span><span>Warm</span><span>Direct</span><span>Careful</span></div>
+      </div>
+
+      <!-- Right: the constitution's core values, in priority order -->
+      <div>
+        <h3>What Claude cares about</h3>
+        <p class="lead" style="font-size:16px;margin-top:8px">Claude's constitution lists its core values in order of priority:</p>
+        <div class="values" style="margin-top:18px">
+          <div class="value"><span class="rank">1</span><div><b>Broadly safe</b><span>Doesn't undermine people's ability to oversee AI</span></div></div>
+          <div class="value"><span class="rank">2</span><div><b>Broadly ethical</b><span>Honest, and avoids harmful actions</span></div></div>
+          <div class="value"><span class="rank">3</span><div><b>Follows Anthropic's guidelines</b><span>Extra guidance for tricky areas</span></div></div>
+          <div class="value"><span class="rank">4</span><div><b>Genuinely helpful</b><span>Real benefit to the people it works with</span></div></div>
+        </div>
+        <details>
+          <summary>Read more: the new constitution</summary>
+          <p>In January 2026, Anthropic published a new, much longer constitution for Claude. Instead of a short list of rules, it explains the <em>reasons</em> behind Claude's values, so Claude can use good judgement in new situations. It's used directly in training, and Anthropic released it into the public domain so anyone can read and reuse it.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPANY STORY ================= -->
+<section class="band" id="story">
+  <div class="wrap">
+    <div class="row-top head" style="max-width:none">
+      <div>
+        <p class="kicker">Chapter two</p>
+        <h2>From a safety idea to an assistant</h2>
+      </div>
+      <div class="arrows" data-for="tl">
+        <button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="scroller" id="tl" tabindex="0" style="background:var(--card);border-radius:28px;padding:16px">
+      <article class="yr"><svg viewBox="0 0 24 24"><path d="M12 22V10M12 10c0-4 3-7 8-7 0 5-3 7-8 7zM12 13c0-3-2-6-7-6 0 4 3 6 7 6z"/></svg>
+        <span class="y">2021</span><h3>Anthropic is founded</h3><p>Dario and Daniela Amodei and colleagues from OpenAI start a lab focused on AI safety.</p></article>
+      <article class="yr"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>
+        <span class="y">2022</span><h3>Constitutional AI</h3><p>Research on training AI with a written set of principles.</p></article>
+      <article class="yr"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <span class="y">2023</span><h3>Claude launches</h3><p>Anthropic's assistant becomes available to the public.</p></article>
+      <article class="yr"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 11l6-4M9 13l6 4"/></svg>
+        <span class="y">2024</span><h3>Three sizes</h3><p>The Claude 3 family introduces Haiku, Sonnet and Opus.</p></article>
+      <article class="yr"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"/></svg>
+        <span class="y">2025</span><h3>Claude Code</h3><p>An agent that works inside developers' terminals and editors.</p></article>
+      <article class="yr hi"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+        <span class="y">2026</span><h3>Agents for everyone</h3><p>Cowork, a new constitution, and the Claude 5 generation.</p></article>
+    </div>
+
+    <div class="cai">
+      <div>
+        <h2>The big idea: Constitutional AI</h2>
+        <p class="lead">Instead of humans labelling every answer, Claude learns from written principles — and checks its own work against them.</p>
+      </div>
+      <div class="flow" style="background:var(--card);border-radius:24px;padding:14px">
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><b>Principles</b><span>a written "constitution"</span></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><b>Draft</b><span>write an answer</span></div>
+        <div class="step"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Critique</b><span>compare it with the principles</span></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6"/></svg><b>Revise</b><span>make it safer and better</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODEL FAMILY ================= -->
+<section class="band oat" id="models">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Chapter three</p>
+      <h2>The model family</h2>
+      <p class="lead">Claude comes in different sizes, like a toolbox. Smaller models are faster and cheaper; bigger ones think harder.</p>
+    </div>
+
+    <!-- Speed / Power use simple 1–5 bars: a rough comparison, not official scores -->
+    <div class="models">
+      <article class="model" style="--c:var(--olive)">
+        <div class="orb" style="color:var(--olive)"><i style="width:44px;height:44px;background:var(--olive)"></i></div>
+        <div><h3>Haiku</h3><span class="ver">latest: Haiku 5.5</span></div>
+        <p>The smallest and fastest. Built for quick, high-volume jobs.</p>
+        <div class="meter">Speed<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="meter">Power<span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <p class="best">Best for: quick answers, sorting, live chat</p>
+      </article>
+      <article class="model" style="--c:var(--sky)">
+        <div class="orb" style="color:var(--sky)"><i style="width:68px;height:68px;background:var(--sky)"></i></div>
+        <div><h3>Sonnet</h3><span class="ver">latest: Sonnet 5.5</span></div>
+        <p>The balanced everyday model — fast and very capable.</p>
+        <div class="meter">Speed<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="meter">Power<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <p class="best">Best for: coding, writing, everyday work</p>
+      </article>
+      <article class="model" style="--c:var(--coral)">
+        <div class="orb" style="color:var(--coral)"><i style="width:92px;height:92px;background:var(--coral)"></i></div>
+        <div><h3>Opus</h3><span class="ver">latest: Opus 5.5</span></div>
+        <p>The most capable of the three, for complex work that needs careful judgement.</p>
+        <div class="meter">Speed<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="meter">Power<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <p class="best">Best for: hard problems, research, long projects</p>
+      </article>
+      <article class="model top" style="--c:#F2B59C">
+        <div class="orb" style="color:#F2B59C"><i style="width:104px;height:104px;background:radial-gradient(circle at 35% 35%,#F2B59C,var(--coral-dk))"></i></div>
+        <div><h3>Fable</h3><span class="ver">latest: Fable 5.2</span></div>
+        <p>A newer, even more powerful tier above Opus, released with extra safety protections.</p>
+        <div class="meter">Speed<span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="meter">Power<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <p class="best">Best for: the very hardest tasks</p>
+      </article>
+    </div>
+    <p class="note">Speed and power bars are a simple comparison for this guide, not official scores.</p>
+
+    <!-- Which model for which job -->
+    <div class="jobs">
+      <div class="job"><b style="background:var(--olive)">Haiku</b>Answer hundreds of customer messages quickly</div>
+      <div class="job"><b style="background:var(--sky)">Sonnet</b>Build a website or draft a report</div>
+      <div class="job"><b style="background:var(--coral)">Opus</b>Plan a big project or analyse a long contract</div>
+    </div>
+
+    <!-- Generations timeline -->
+    <div class="gens">
+      <div class="row-top" style="margin-bottom:24px">
+        <h3 style="font-size:32px">Every generation, at a glance</h3>
+        <div class="arrows" data-for="gen"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+      </div>
+      <div class="scroller gen-rail" id="gen" tabindex="0">
+        <div class="gen"><small>Mar 2023</small><b>Claude 1</b><p>The first public Claude.</p></div>
+        <div class="gen"><small>Jul 2023</small><b>Claude 2</b><p>Longer documents, better answers.</p></div>
+        <div class="gen"><small>Mar 2024</small><b>Claude 3</b><p>Haiku, Sonnet and Opus arrive.</p></div>
+        <div class="gen"><small>Jun 2024</small><b>Claude 3.5</b><p>Sonnet beats the older Opus.</p></div>
+        <div class="gen"><small>Feb 2025</small><b>Claude 3.7</b><p>First "hybrid reasoning" model.</p></div>
+        <div class="gen"><small>May 2025</small><b>Claude 4</b><p>Opus 4 and Sonnet 4.</p></div>
+        <div class="gen"><small>Sep–Nov 2025</small><b>Claude 4.5</b><p>Big steps in coding and agents.</p></div>
+        <div class="gen"><small>Jun 2026</small><b>Fable 5</b><p>A new tier above Opus.</p></div>
+        <div class="gen"><small>Jul 2026</small><b>Opus 5</b><p>The Claude 5 generation.</p></div>
+        <div class="gen now"><small>Sep 2026 →</small><b>Claude 5.5</b><p>Opus, Sonnet and Haiku 5.5.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW A MODEL IS MADE ================= -->
+<section class="band" id="made">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Chapter four</p>
+      <h2>How a Claude model is made</h2>
+      <p class="lead">Four big stages turn a pile of text into a helpful, careful assistant.</p>
+    </div>
+    <div class="made">
+      <article class="mk">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <g fill="var(--line)"><rect x="30" y="30" width="44" height="64" rx="5"/><rect x="62" y="22" width="44" height="72" rx="5"/></g>
+          <rect x="94" y="14" width="44" height="80" rx="5" fill="var(--ink)" opacity=".85"/>
+          <path d="M150 54h24" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/><path d="M168 46l8 8-8 8" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="196" cy="54" r="16" fill="var(--coral)"/>
+          <ellipse cx="110" cy="104" rx="90" ry="5" fill="var(--line)"/>
+        </svg>
+        <h3>Learn language</h3>
+        <p>The model reads a huge amount of text and learns how language, facts and ideas connect.</p>
+      </article>
+      <article class="mk">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <rect x="24" y="20" width="110" height="36" rx="12" fill="var(--ink)" opacity=".85"/>
+          <rect x="86" y="64" width="110" height="36" rx="12" fill="var(--coral)"/>
+          <path d="M44 38h70M106 82h70" stroke="var(--bg)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <path d="M176 30l6 6 12-12" fill="none" stroke="var(--olive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Learn to help</h3>
+        <p>Examples and feedback teach it to be a useful assistant that follows instructions.</p>
+      </article>
+      <article class="mk">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <rect x="70" y="10" width="80" height="100" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+          <path d="M86 34h48M86 50h48M86 66h34" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="146" cy="92" r="18" fill="var(--coral)"/><path d="M138 92l6 6 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Learn values</h3>
+        <p>The constitution shapes its character: honest, careful and genuinely helpful.</p>
+      </article>
+      <article class="mk">
+        <svg viewBox="0 0 220 120" aria-hidden="true">
+          <path d="M110 10l44 15v30c0 26-19 42-44 52-25-10-44-26-44-52V25z" fill="var(--ink)" opacity=".88"/>
+          <circle cx="110" cy="58" r="20" fill="none" stroke="var(--coral)" stroke-width="5"/><path d="M124 72l14 14" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <h3>Test for safety</h3>
+        <p>Before release, Anthropic and outside evaluators test the model for risky behaviour.</p>
+      </article>
+    </div>
+    <details style="max-width:760px">
+      <summary>Read more: what is a "token"?</summary>
+      <p>Models read text in small pieces called tokens — roughly three-quarters of an English word each. When we say the newest models can read up to a million tokens at once, that's hundreds of thousands of words: several long books in one go.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LEADER ================= -->
+<section class="band oat leader" id="leader">
+  <div class="wrap">
+    <div>
+      <!-- 📷 EDIT ME — DARIO'S PHOTO
+           1. Find a photo you are allowed to use (e.g. Wikimedia Commons; check its licence).
+           2. Save it next to this file as dario.jpg
+           3. Replace the whole <div class="portrait"> ... </div> below with:
+              <img class="portrait" src="dario.jpg" alt="Dario Amodei">
+           4. Update the credit line under it with the photographer and licence. -->
+      <div class="portrait" role="img" aria-label="Portrait frame">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="500" fill="#D97757"/>
+          <circle cx="330" cy="90" r="140" fill="#E08A6C"/>
+          <circle cx="60" cy="460" r="170" fill="#B85C3E"/>
+          <circle cx="200" cy="250" r="118" fill="none" stroke="#FAF9F5" stroke-width="2" stroke-dasharray="6 8" opacity=".7"/>
+          <text x="200" y="282" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="96" fill="#FAF9F5">DA</text>
+        </svg>
+      </div>
+      <p class="credit">Photo: add your own (see the note in the code)</p>
+    </div>
+
+    <div>
+      <p class="kicker">Chapter five</p>
+      <h2 class="name">Dario Amodei</h2>
+      <p class="role">Co-founder and CEO, Anthropic</p>
+      <p class="vision">Powerful AI could speed up science and medicine enormously — if it is built carefully, with real safeguards.</p>
+      <p class="note">His vision, summarised in our words.</p>
+
+      <ol class="path">
+        <li><small>Science</small><b>PhD in physics, Princeton</b></li>
+        <li><small>Industry</small><b>AI research at Baidu and Google</b></li>
+        <li><small>Research</small><b>VP of Research, OpenAI</b></li>
+        <li><small>2021 → today</small><b>Co-founds Anthropic as CEO</b></li>
+      </ol>
+
+      <div class="essays">
+        <span>Machines of Loving Grace <em>· essay, 2024</em></span>
+        <span>The Adolescence of Technology <em>· essay, 2026</em></span>
+      </div>
+      <details>
+        <summary>Read more: what are his essays about?</summary>
+        <p><em>Machines of Loving Grace</em> imagines how powerful AI could help cure diseases and lift people out of poverty. <em>The Adolescence of Technology</em> looks at the serious risks of AI and what society can do to manage them.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABILITIES ================= -->
+<section class="band" id="abilities" style="background:var(--card)">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Chapter six</p><h2>What Claude can do</h2></div>
+    <div class="ab">
+      <div class="tile big">
+        <div><h3 style="font-size:32px">Reads several books at once</h3><p>A huge "context window" lets Claude take in reports, contracts or a whole codebase in one go.</p></div>
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <g id="pg"><rect width="92" height="124" rx="8" fill="#F0EEE6"/><path d="M14 22h64M14 38h64M14 54h48M14 70h64M14 86h40" stroke="#DDD6C8" stroke-width="5" stroke-linecap="round"/></g>
+          <ellipse cx="150" cy="186" rx="120" ry="10" fill="#7A3520" opacity=".3"/>
+          <use href="#pg" transform="translate(40 60) rotate(-22)"/><use href="#pg" transform="translate(80 40) rotate(-10)"/>
+          <use href="#pg" transform="translate(112 34)"/><use href="#pg" transform="translate(150 36) rotate(10)"/>
+          <g transform="translate(186 46) rotate(22)"><rect width="92" height="124" rx="8" fill="#141413"/><path d="M14 22h64M14 38h64M14 54h48" stroke="#FAF9F5" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+        </svg>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 200 104" aria-hidden="true"><rect x="10" y="8" width="180" height="88" rx="12" fill="var(--card)"/><path d="M70 32l-22 20 22 20M130 32l22 20-22 20M108 28l-16 50" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Writes code</h3><p>Builds, explains and debugs code in many languages.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 200 104" aria-hidden="true"><circle cx="40" cy="52" r="15" fill="var(--ink)"/><circle cx="100" cy="28" r="12" fill="var(--sky)"/><circle cx="100" cy="76" r="12" fill="var(--olive)"/><circle cx="160" cy="52" r="18" fill="var(--coral)"/><path d="M54 46l34-16M54 58l34 16M112 30l32 16M112 74l32-16" stroke="var(--ink)" stroke-width="3"/></svg>
+        <h3>Reasons step by step</h3><p>Works through hard problems and shows how it got there.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 200 104" aria-hidden="true"><rect x="40" y="6" width="120" height="92" rx="8" fill="var(--card)"/><path d="M58 28h84M58 46h84M58 64h50" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M120 90l38-38 10 10-38 38h-10z" fill="var(--coral)"/></svg>
+        <h3>Writes and edits</h3><p>Emails, reports and articles, in the tone you need.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 200 104" aria-hidden="true"><rect x="30" y="8" width="140" height="88" rx="10" fill="var(--card)"/><path d="M30 84l44-40 30 26 20-16 46 36" fill="var(--olive)"/><circle cx="140" cy="32" r="11" fill="var(--coral)"/></svg>
+        <h3>Understands images</h3><p>Reads charts, photos, diagrams and screenshots.</p>
+      </div>
+      <div class="tile wide">
+        <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M100 8l46 16v30c0 26-20 42-46 50-26-8-46-24-46-50V24z" fill="var(--ink)"/><path d="M80 56l14 14 28-28" fill="none" stroke="var(--coral)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Safe by design</h3><p>Trained to be honest, to say when it isn't sure, and to avoid causing harm.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENTS ================= -->
+<section class="band dark" id="agents">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Chapter seven</p>
+      <h2>The agentic era</h2>
+      <p class="lead">Claude no longer only answers questions. It plans, takes actions and finishes multi-step jobs — with you in control.</p>
+    </div>
+    <div class="agents">
+      <article class="agent">
+        <div><span class="tag">For developers</span><h3>Claude Code</h3><p class="sub">An agent that writes and ships software from your terminal.</p></div>
+        <div class="win" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>terminal — my-website</span></div>
+          <div class="term">
+            <div><span class="p">❯</span> fix the failing login test</div>
+            <div><span class="ok">●</span> Reading 24 files…</div>
+            <div><span class="ok">✓</span> Edited auth.js (+12 −3)</div>
+            <div><span class="ok">✓</span> 42 tests passed</div>
+            <div><span class="ok">✓</span> Committed: "Fix login redirect"<span class="cursor"></span></div>
+          </div>
+        </div>
+        <ul class="facts">
+          <li>Works in the terminal, the desktop app, and editors like VS Code and JetBrains</li>
+          <li>Reads a whole codebase to understand how it fits together</li>
+          <li>Edits files across a project in one go</li>
+          <li>Runs commands and tests, then fixes what fails</li>
+          <li>Handles Git: commits, branches and pull requests</li>
+        </ul>
+        <div class="dyk"><b>Did you know?</b>Cowork itself was built mostly by Claude Code, in about a week and a half.</div>
+      </article>
+      <article class="agent">
+        <div><span class="tag alt">For everyone</span><h3>Claude Cowork</h3><p class="sub">The same agent power for everyday office work — no terminal needed.</p></div>
+        <div class="win" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>Cowork — Receipts · November</span></div>
+          <div class="desk">
+            <div class="side"><div class="on">Receipts</div><div>Reports</div><div>Suppliers</div><div>Drafts</div></div>
+            <div class="tasks">
+              <div class="task"><span class="chk">✓</span>Sort 120 receipt photos by date</div>
+              <div class="task"><span class="chk">✓</span>Build an expense spreadsheet</div>
+              <div class="task"><span class="chk">✓</span>Compare supplier prices online</div>
+              <div class="task"><span class="chk wait"></span>Draft the monthly summary report</div>
+            </div>
+          </div>
+        </div>
+        <ul class="facts">
+          <li>Announced on 12 January 2026, first as a research preview</li>
+          <li>Runs on the same agent foundations as Claude Code</li>
+          <li>You pick a folder; Claude can read, edit and create files in it</li>
+          <li>Connects to apps like Slack and Google Drive, and to the browser</li>
+          <li>Works with Excel, PowerPoint, Word and PDF files</li>
+          <li>Splits big jobs into smaller tasks that run side by side</li>
+        </ul>
+        <div class="dyk"><b>Did you know?</b>Cowork grew out of people using Claude Code for non-coding work, like sorting files.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="band dark" style="background:var(--oat);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>Thanks for <i>reading</i></h2>
+      <!-- EDIT ME: your name -->
+      <p>A fan-made educational project by <b>Girl in the Loop</b> 🔁 — plan, build, check, repeat.<br> Not affiliated with or endorsed by Anthropic. Facts checked December 2026.</p>
+    </div>
+    <!-- EDIT ME: your GitHub link (change "birth-of-claude" if your repository has another name) -->
+    <a class="btn solid" href="https://github.com/girlinloop03/birth-of-claude" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</footer>
+
+<script>
+{
+  // Arrow buttons for every sideways scroller.
+  // Each .arrows box says which scroller it controls with data-for="id".
+  document.querySelectorAll('.arrows').forEach(box => {
+    const sc = document.getElementById(box.dataset.for);
+    const move = dir => {
+      const item = sc.firstElementChild;
+      sc.scrollBy({ left: dir * (item.offsetWidth + 16), behavior: 'smooth' });
+    };
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => move(+b.dataset.dir)));
+    // Keyboard support: left / right arrow keys when the scroller is focused
+    sc.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); move(-1); }
+    });
+  });
+}
+</script>
+</body>
+</html>
